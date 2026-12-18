@@ -391,6 +391,7 @@ function odView(d) {
     html += bars('Used / will use the Central Expressway (Mirigama – Kurunegala) on this trip', tally(d, 'usedExpressway'));
     html += bars('Entry interchange', tally(d, 'usedEntry'), { top: 12 });
     html += bars('Exit interchange', tally(d, 'usedExit'), { top: 12 });
+    html += bars('After it is built, will use the Central Expressway extension to Galagedara', tally(d, 'futureExpressway'));
     html += bars('Commodity (freight)', tally(d, 'commodity'));
     html += bars('Load condition (freight)', tally(d, 'load'));
     html += bars('Monthly household income (owners)', tally(d, 'income'));

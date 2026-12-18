@@ -41,6 +41,11 @@ window.A10_CONFIG = {
         interchanges: ['Mirigama', 'Ambepussa', 'Nakalagamuwa', 'Dambokka', 'Kurunegala']
     },
 
+    // Future use, asked of the same vehicles (not motorcycles / three-wheelers).
+    futureExpressway: {
+        name: 'Central Expressway extension to Galagedara'
+    },
+
     // Daily target for ONE enumerator, per line of the sampling plan. Shown to the enumerator
     // in the app (the count button at the top) and on the dashboard. Each line lists the app's
     // vehicle types counted in it.

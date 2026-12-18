@@ -100,6 +100,8 @@ const pickOf = (a, id) => (a[id] && a[id].value) || '';
 // The expressway asked about, with its interchanges (config.js).
 const EXPRESSWAY = Object.assign({ name: 'Central Expressway (Mirigama – Kurunegala)', interchanges: [] }, CONFIG.expressway || {});
 // Expressway questions: every vehicle except motorcycles and three-wheelers.
+// The expressway to Galagedara still to be built: future use (config.js).
+const FUTURE_EXPRESSWAY = Object.assign({ name: 'Central Expressway extension to Galagedara' }, CONFIG.futureExpressway || {});
 const NO_EXPRESSWAY_TYPES = ['Motorcycle', '3-wheeler'];
 const asksExpressway = a => !!a.vehicleCategory && !(isPax(a) && NO_EXPRESSWAY_TYPES.includes(a.paxType));
 const YES_NO = [['Yes', 'fa-circle-check'], ['No', 'fa-circle-xmark']];
@@ -314,6 +316,11 @@ const FORM = [
     },
     { id: 'usedEntry', label: 'Entry interchange', type: 'pick', area: 'interchange', sub: true, showIf: a => asksExpressway(a) && a.usedExpressway === 'Yes' },
     { id: 'usedExit', label: 'Exit interchange', type: 'pick', area: 'interchange', sub: true, showIf: a => asksExpressway(a) && a.usedExpressway === 'Yes' },
+    {
+        id: 'futureExpressway', label: `After it is built, will you use the ${FUTURE_EXPRESSWAY.name} for this trip?`,
+        type: 'single', yesno: true, hint: 'Future use, once the expressway to Galagedara is open',
+        options: [['Yes', 'fa-circle-check'], ['No', 'fa-circle-xmark'], ['Not sure', 'fa-circle-question']], showIf: asksExpressway
+    },
 
     // ---------------- Value of Time (VOT) ----------------
     {
@@ -1851,7 +1858,7 @@ function buildRecord(fix, interviewId, ts) {
         usedEntry: pickValue('usedEntry'),
         usedExit: pickValue('usedExit'),
         futureExpressway: singleValue('futureExpressway'),
-        futureExpressways: '',
+        futureExpressways: singleValue('futureExpressway') === 'Yes' ? FUTURE_EXPRESSWAY.name : '',
         futureEntry: pickValue('futureEntry'),
         futureExit: pickValue('futureExit'),
         // Value of Time
